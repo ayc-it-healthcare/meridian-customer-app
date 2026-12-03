@@ -1,10 +1,10 @@
 # Meridian Customer App - Cross-Version Android Storefront (Flutter)
 
-A cross-version, modern pharmacy storefront customer application built with flutter for **AYC IT Healthcare**. Designed and Engineered to deliver a seamless, responsive, and robust customer joureny across Android versions ranging from **Android 10 (API 29)** through **Android 16 (API 36)**.
+A cross-version pharmacy storefront customer application built with Flutter for **AYC IT Healthcare**. Designed to deliver a responsive customer journey across Android versions ranging from **Android 10 (API 29)** through **Android 16 (API 36)**.
 
 ---
 
-## Key Features & Customer Joureny
+## Key Features & Customer Journey
 
 1. Browse & Category Filtering: Explore OTC products across categories (*Medicine, Wellness, Baby Care..*) with real-time keyword search.
 2. Product Details: Rich product cards with dynamic imagery, pricing, and responsive quantity adjustment.
@@ -19,14 +19,22 @@ A cross-version, modern pharmacy storefront customer application built with flut
    - High-priority system heads-up notifications that trigger even when the app is completey terminated.
 6. Bilingual support & Full RTL:
    - Instant language switching between English (LTR) and Arabic (RTL) via in-app toggle.
-   - Comperhensive UI mirroring and localized strings across the entire user joureny.
+   - UI mirroring and localized strings across the customer journey.
 
+## How the App Works
+
+1. The home screen loads the sample product catalog from `assets/data/products.json`. Customers can search by product name or description and filter by category.
+2. Customers can open product details, choose quantities, and add products to the cart. Cart contents and totals are managed with `Provider`.
+3. Checkout validates the customer's name, phone number, and delivery address. The location button can request the device's location and fill the address field with coordinates; manual address entry is also available.
+4. The cash-on-delivery and card options are mock payment choices. Placing an order creates an in-app order, clears the cart, and opens order tracking; no payment is processed by these options.
+5. While the app process is active, the order controller advances the order through its statuses every 10 seconds. Local notifications are also scheduled for the order status updates.
+6. Cart and order state are held in memory by the app's controllers.
 
 ---
 
 ## Architecture & State Management:
 
-The application is structured following a clean, feature-driver architecture:
+The application is structured using a feature-based architecture:
 ```lib/
 ├── core/
 │   ├── localization/
@@ -40,6 +48,8 @@ The application is structured following a clean, feature-driver architecture:
     ├── cart/
     │   ├── controllers/
     │   │   └── cart_controller.dart
+    │   ├── models/
+    │   │   └── cart_item.dart
     │   └── screens/
     │       └── cart_screen.dart
     ├── checkout/
@@ -57,7 +67,7 @@ The application is structured following a clean, feature-driver architecture:
     │       └── order_tracking_screen.dart
     └── products/
         ├── data/
-        │   └── product_repo.dart
+        │   └── product_repository.dart
         ├── models/
         │   └── product.dart
         ├── screens/
@@ -68,8 +78,8 @@ The application is structured following a clean, feature-driver architecture:
 ### Why Provider?
 `Provider` (`changeNotifier`) was chosen for state management because:
    - Clean separation of concerns: Keeps UI screens declarative and business logic testable.
-   - Global lifecycle persistence: Orders and simulation timer live in `OrderController` at the app root (`MultiProvider`), ensuring order tracking and UI reactivity persist seamlessly when navigating between screens.
-   - Efficieny & lightweight footpring: Optimal performance across low-end and high-end Android devices without unnecessary overhead. 
+   - App-wide state: Cart, orders, and locale controllers are provided at the app root (`MultiProvider`), so their state is available while navigating between screens.
+   - Lightweight state management for the app's UI and order simulation.
 
 ---
 
@@ -153,6 +163,28 @@ In alignment with the assignment guidelines, AI tools (**Google Antigravity / Ge
 
 
 ---
+
+## Getting Started
+
+### Requirements
+
+- Flutter SDK with Dart **3.8.1** or later.
+- An Android device with USB debugging enabled, or an Android emulator.
+
+### Run the App
+
+From the project root, fetch the Flutter dependencies and launch the app on a connected device or running emulator:
+
+```bash
+flutter pub get
+flutter run
+```
+
+If more than one device is available, Flutter will ask you to select a target. To check the local Flutter and Android toolchain setup, run:
+
+```bash
+flutter doctor
+```
 
 ## 🧪 Running Widget Tests
 To verify that all widget tests pass:
